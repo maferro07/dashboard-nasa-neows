@@ -1,58 +1,23 @@
 # Asteroides cerca de la Tierra
 
-Dashboard de Streamlit para la actividad de Herramientas de Visualización. Usa NASA Asteroids NeoWs para explorar aproximaciones de asteroides a la Tierra.
+Evaluación de Herramientas de Visualización · IDIA224 · Unidad III
 
-## Datos y gráficas
+El tablero consulta NASA Asteroids NeoWs para el periodo del 19 de octubre al 29 de noviembre de 2026. Descarga seis ventanas semanales, elimina filas incompletas y conserva una aproximación por asteroide y fecha. Incluye filtros por fechas, clasificación y semana, cuatro indicadores y cuatro gráficas. La consulta se almacena en caché durante una hora y los filtros se aplican sobre esa respuesta.
 
-- **Datos de la evaluación** abre los 227 registros de `respuesta.json` del 1 de octubre al 7 de noviembre de 2026. Este modo funciona sin consultar NASA.
-- **Consultar API NASA** solicita datos al endpoint `https://api.nasa.gov/neo/rest/v1/feed` para un intervalo de uno a siete días. El tablero indica la fuente y el periodo de los datos mostrados.
-- Pandas convierte el JSON en una tabla con una fila por aproximación, transforma fechas y valores numéricos y omite filas incompletas.
-- Las gráficas muestran aproximaciones por día, distribución del diámetro máximo estimado, velocidad promedio por clasificación y relación entre tamaño y velocidad. Los filtros se aplican a los indicadores, las gráficas y el CSV descargable.
+## Abrir en tu computadora
 
-## Evidencias incluidas
+1. Instala Python 3.12 y abre una terminal dentro de la carpeta de este proyecto.
+2. Instala las dependencias con `python -m pip install -r requirements.txt`. En Ubuntu, puedes crear y activar primero un entorno virtual con `python3 -m venv .venv` y `source .venv/bin/activate`.
+3. Solicita una llave en [NASA Open APIs](https://api.nasa.gov/). Crea la carpeta `.streamlit` y, dentro, el archivo `secrets.toml`. Copia la línea del archivo `secrets.toml.ejemplo` y sustituye el texto de ejemplo por tu llave.
+4. Arranca el tablero con `python -m streamlit run dashboard.py` y abre la dirección que indique la terminal.
 
-- [Tablero con los 227 registros de la evaluación](evidencias/01-datos-evaluacion.png)
-- [Consulta a NASA con el filtro de asteroides potencialmente peligrosos](evidencias/02-api-nasa-y-filtro.png)
+## Publicar y entregar
 
-## Ejecutar en VS Code
+1. Crea un repositorio **público** en GitHub. Sube `dashboard.py`, `requirements.txt`, `.gitignore`, `secrets.toml.ejemplo` y, si lo deseas, este README. Asegúrate de que `.gitignore` esté visible en el repositorio y conserva `.streamlit/secrets.toml` en tu equipo.
+2. Desde [Streamlit Community Cloud](https://share.streamlit.io/), elige **Create app** y selecciona tu repositorio, la rama `main` y el archivo `dashboard.py`. En **Advanced settings → Secrets**, pega `mi_token = "TU_LLAVE_REAL"` con tu llave. Guarda y pulsa **Deploy**.
+3. Abre la URL `.streamlit.app` desde tu celular con Wi-Fi apagado y datos móviles encendidos. Comprueba que se vean las tarjetas y las cuatro gráficas. Cambia el rango de fechas, la clasificación y la semana para verificar que el tablero responde.
+4. Entrega en Classroom la liga de la app, la liga del repositorio público y `reporte.pdf` (máximo tres páginas).
 
-Abre la carpeta del proyecto y ejecuta estos comandos en la terminal, con Python 3.12.
+## Fuente
 
-```bash
-python -m venv .venv
-```
-
-En Windows PowerShell, usa el Python del entorno virtual directamente.
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run dashboard.py
-```
-
-En Ubuntu o WSL, usa estos comandos.
-
-```bash
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run dashboard.py
-```
-
-Abre [http://localhost:8501](http://localhost:8501).
-
-## Publicar en GitHub y Streamlit Community Cloud
-
-1. Crea un repositorio en GitHub, por ejemplo `dashboard-nasa-neows`, con un README para habilitar la subida desde el navegador. Usa visibilidad pública si tu profesor necesita abrir el enlace sin invitación.
-2. Descomprime el ZIP. En el repositorio, entra a **Add file → Upload files** y arrastra los archivos de dentro de la carpeta `dashboard-nasa-neows`. Sube también la carpeta `.streamlit` con `config.toml` para conservar el tema. Confirma con **Commit changes**. `dashboard.py`, `requirements.txt` y `respuesta.json` deben quedar juntos en la raíz.
-3. En [Streamlit Community Cloud](https://share.streamlit.io/), inicia sesión con GitHub. Pulsa **Create app** y elige la opción para desplegar desde un repositorio.
-4. Selecciona tu repositorio y la rama `main`. En **Main file path**, escribe `dashboard.py`. En **Advanced settings**, selecciona Python 3.12 y pulsa **Deploy**.
-5. Abre la URL que termina en `.streamlit.app`. Guarda una captura del tablero y otra después de entrar a **Consultar API NASA** y ejecutar una consulta. Puedes usar el periodo del 1 al 7 de noviembre de 2026.
-6. Entrega el enlace del repositorio y las capturas o el video. Si te piden el tablero publicado, incluye la URL de Streamlit.
-
-La consulta usa la clave pública `DEMO_KEY` por defecto. Si alcanza el límite de solicitudes, puedes obtener una [clave personal de NASA](https://api.nasa.gov/) y agregarla en **Advanced settings → Secrets** al desplegar o en **Settings → Secrets** si ya publicaste la app.
-
-```toml
-NASA_API_KEY = "PEGA_AQUÍ_TU_CLAVE"
-```
-
-En local puedes colocar esa configuración en `.streamlit/secrets.toml`. El archivo está excluido de Git por `.gitignore`.
-
-[Documentación de NASA NeoWs](https://api.nasa.gov/) · [Guía de despliegue en Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+[NASA Open APIs · Asteroids NeoWs](https://api.nasa.gov/)
